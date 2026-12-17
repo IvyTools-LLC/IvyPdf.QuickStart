@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Twenty lines: open a PDF, look at it, read a value with its place on the page (dotnet run, then the PDF as the argument). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <UseRepositoryProjects Condition="'$(UseRepositoryProjects)' == ''">false</UseRepositoryProjects>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UseRepositoryProjects)' != 'true'">
+    <PackageReference Include="IvyPdf.Layout" Version="1.71.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseRepositoryProjects)' == 'true'">
+    <ProjectReference Include="../../src/IvyPdf.Layout/IvyPdf.Layout.csproj" />
+  </ItemGroup>
+
+</Project>
